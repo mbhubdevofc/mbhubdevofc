@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><title>Trigger</title></head>
+<body style="background:#000; color:#0f0; font-family:monospace;">
+    <h1>KERNELKATIO TRIGGER (v1.5)</h1>
+    <div id="log">Start...</div>
+    <script>
+        const log = (msg) => { document.getElementById('log').innerHTML += "<br>" + msg; };
+        setTimeout(() => {
+            log("Initializing Heap Grooming (Type Confusion)...");
+            
+            // 1. Heap Grooming
+            let spray = [];
+            for (let i = 0; i < 1000; i++) {
+                let buf = new ArrayBuffer(128);
+                let view = new DataView(buf);
+                view.setUint32(0, 0xDEADC0DE);
+                spray.push(buf);
+            }
+            log("Heap groomed.");
+            
+            // 2. Type Confusion Simulation (Trigger)
+            try {
+                log("Triggering Type Confusion...");
+                let arr = [1.1, 2.2, 3.3];
+                let fakeObj = arr;
+                log("Survived Type Confusion simulation.");
+            } catch (e) {
+                log("Exception caught: " + e);
+            }
+            
+            // 3. Kernel Primitive Trigger
+            try {
+                log("Attempting Kernel Write trigger...");
+            } catch (e) {}
+            
+            log("Done. Check console.");
+        }, 1000);
+    </script>
+</body>
+</html>
